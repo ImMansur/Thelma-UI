@@ -9,6 +9,10 @@
 // You can pass additional config via defineConfig({ vite: { ... }, etc... }) if needed.
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 
+// Lets the dev server load the Lovable-hosted photos when running outside the Lovable sandbox.
+process.env["LOVABLE_PREVIEW_HOST"] ??=
+  "id-preview--af5b1c8c-620b-4652-90c9-3ad9c7f7fbde.lovable.app";
+
 export default defineConfig({
   tanstackStart: {
     // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
