@@ -336,15 +336,19 @@ main {
   gap: 8px;
 }
 .login-button {
+  display: inline-flex;
   min-height: 42px;
+  align-items: center;
   padding: 0 18px;
-  border: 0;
-  color: inherit;
-  background: transparent;
   font-size: 14px;
   font-weight: 500;
-  opacity: 0.8;
-  cursor: not-allowed;
+  transition: color 180ms ease;
+}
+.login-button:hover {
+  color: var(--nav-hover);
+}
+.main-navigation .nav-login {
+  display: none;
 }
 .header-demo {
   min-height: 42px;
@@ -1287,6 +1291,9 @@ main {
   .site-header .brand-copy small,
   .login-button {
     display: none;
+  }
+  .main-navigation .nav-login {
+    display: block;
   }
   .header-demo {
     padding-inline: 15px;

@@ -24,6 +24,7 @@ import {
 } from "@/components/landing/feature-visuals";
 import { useCoverScroll } from "@/hooks/use-cover-scroll";
 import { useScrollReveal } from "@/hooks/use-scroll-reveal";
+import { loginUrl } from "@/lib/auth-url";
 import { cn } from "@/lib/utils";
 
 const navigation = [
@@ -169,17 +170,19 @@ function LandingPage() {
                 {item.label}
               </a>
             ))}
+            {loginUrl && (
+              <a className="nav-login" href={loginUrl}>
+                Log in
+              </a>
+            )}
           </nav>
 
           <div className="header-actions">
-            <button
-              className="login-button"
-              type="button"
-              disabled
-              title="Login is not connected yet"
-            >
-              Log in
-            </button>
+            {loginUrl && (
+              <a className="login-button" href={loginUrl}>
+                Log in
+              </a>
+            )}
             <a className="button button-primary header-demo" href="#demo">
               Request a demo
             </a>
