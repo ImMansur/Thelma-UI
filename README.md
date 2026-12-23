@@ -1,22 +1,24 @@
-# THELMA UI
+# Velvet Product Story
 
-The THELMA product landing page.
+can you make this ui in whatever framework possible. Make luxary and clean. its a landing page for a product
+
+This project was built with [Lovable](https://lovable.dev).
+
+## Build with Lovable
+
+Continue developing this project in the [Lovable editor](https://lovable.dev/projects/af5b1c8c-620b-4652-90c9-3ad9c7f7fbde).
+
+- **Ship faster**: describe what you want to build and Lovable handles the code.
+- **Stay in sync**: every change made in Lovable is committed straight to this repository.
+- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
 
 ## Development
 
-Requires Node.js and npm.
+Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
 
 ```sh
-git clone https://github.com/ImMansur/Thelma-UI.git Frontend
-cd Frontend
-npm install
+git clone <this-repository-url>
+cd <repository-name>
+npm i
 npm run dev
-```
-
-## Checks
-
-```sh
-npm run lint
-npm run build
-npm test
 ```
