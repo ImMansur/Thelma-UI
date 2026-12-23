@@ -13,8 +13,8 @@ import {
   Zap,
 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import homePhoto from "@/assets/thelma-home.jpg.asset.json";
-import duskPhoto from "@/assets/thelma-dusk.jpg.asset.json";
+import homePhoto from "@/assets/thelma-home.jpg";
+import duskPhoto from "@/assets/thelma-dusk.jpg";
 import { DashboardPreview } from "@/components/landing/dashboard-preview";
 import {
   BriefingVisual,
@@ -239,7 +239,7 @@ function LandingPage() {
           <figure className="story-figure" data-reveal>
             <img
               className="story-photo"
-              src={homePhoto.url}
+              src={homePhoto}
               alt="A woman taking a quiet moment to check her family plans at home"
               loading="lazy"
             />
@@ -303,7 +303,7 @@ function LandingPage() {
 
       <section className="closing-section" id="demo">
         <span className="tone-marker" data-nav-tone="night" aria-hidden="true" />
-        <img className="closing-photo" src={duskPhoto.url} alt="" loading="lazy" />
+        <img className="closing-photo" src={duskPhoto} alt="" loading="lazy" />
         <div className="closing-shade" aria-hidden="true" />
         <div className="closing-content page-shell" data-reveal>
           <p className="eyebrow eyebrow-light">Ready to take the load off?</p>
