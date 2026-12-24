@@ -22,3 +22,28 @@ cd <repository-name>
 npm i
 npm run dev
 ```
+
+The repository also contains `dashboard` and `auth-portal`. Install dependencies
+and run `npm run dev` in each directory separately. The landing page embeds the
+dashboard at `http://localhost:5173` in development. The dashboard uses its own
+browser-local data.
+The landing-page preview keeps the menu collapsed and disables the profile and
+Settings controls; they remain available when the dashboard is opened directly.
+The hero waits for the dashboard preview to report that it is ready. If the
+dashboard cannot load, the hero appears with an error message instead.
+
+## Vercel
+
+Deploy the repository as three Vercel projects, with root directories `.`,
+`dashboard`, and `auth-portal` respectively. Set these build environment variables
+for production and preview deployments:
+
+| Project | Variable | Value |
+| --- | --- | --- |
+| Landing | `VITE_DASHBOARD_URL` | Dashboard URL |
+| Landing | `VITE_AUTH_URL` | Auth portal URL |
+| Dashboard | `VITE_AUTH_URL` | Auth portal URL |
+| Auth portal | `VITE_DASHBOARD_URL` | Dashboard URL |
+
+The auth portal is a mock: production login and signup are not connected to an
+authentication provider.

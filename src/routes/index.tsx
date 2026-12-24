@@ -145,6 +145,7 @@ function useNavTone() {
 
 function LandingPage() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [previewReady, setPreviewReady] = useState(false);
   const { headerRef, navTone } = useNavTone();
   const { heroRef, coverRef } = useCoverScroll();
   useScrollReveal();
@@ -203,7 +204,8 @@ function LandingPage() {
 
       <section className="hero-section" data-nav-tone="night" ref={heroRef}>
         <div className="page-shell">
-          <div className="hero-layout">
+          {!previewReady && <p className="hero-loading" role="status">Getting your dashboard ready...</p>}
+          <div className={`hero-layout${previewReady ? "" : " is-waiting"}`} inert={!previewReady}>
             <div className="hero-copy">
               <p className="eyebrow eyebrow-light">The household operating system</p>
               <h1>
@@ -231,7 +233,7 @@ function LandingPage() {
                 ))}
               </div>
             </div>
-            <DashboardPreview />
+            <DashboardPreview onSettled={setPreviewReady} />
           </div>
         </div>
       </section>
