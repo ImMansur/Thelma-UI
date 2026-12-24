@@ -246,6 +246,10 @@ main {
     border-color 260ms ease,
     color 260ms ease;
 }
+.site-header.is-waiting {
+  opacity: 0;
+  pointer-events: none;
+}
 .site-header[data-tone="copper"] {
   --nav-bg: var(--copper-deep);
   --nav-hover: var(--peach);
@@ -360,40 +364,44 @@ main {
 .hero-loading {
   position: absolute;
   inset: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  margin: 0;
-  color: var(--cream-bright);
-  font-size: 15px;
-  text-align: center;
+  pointer-events: none;
 }
-.hero-loading > span:last-child {
-  color: oklch(0.86 0.016 77 / 74%);
-  font-size: 13px;
+.hero-loading.is-ready {
+  opacity: 0;
 }
-.hero-loading-spinner {
-  width: 32px;
-  height: 32px;
-  margin-bottom: 4px;
-  border: 2px solid oklch(0.98 0.02 78 / 18%);
-  border-top-color: var(--copper-bright);
-  border-radius: 50%;
+.hero-loading::before {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 50% 65% at 50% 50%,
+    oklch(0.5 0.1 38 / 26%),
+    transparent 75%
+  );
+  content: "";
 }
 @media (prefers-reduced-motion: no-preference) {
-  .hero-loading-spinner {
-    animation: hero-loading-spin 0.9s linear infinite;
+  .hero-loading {
+    transition: opacity 800ms ease;
   }
-  .hero-layout:not(.is-waiting) {
-    animation: hero-appear 0.4s ease-out;
+  .hero-loading::before {
+    animation: hero-loading-glow 2.4s ease-in-out infinite alternate;
   }
-  @keyframes hero-loading-spin {
-    to { transform: rotate(360deg); }
+  .hero-layout:not(.is-waiting),
+  .site-header:not(.is-waiting) {
+    animation: hero-appear 800ms ease-out;
+  }
+  .hero-layout:not(.is-waiting) > * {
+    animation: hero-rise 800ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  @keyframes hero-loading-glow {
+    from { opacity: 0.35; }
+    to { opacity: 1; }
   }
   @keyframes hero-appear {
     from { opacity: 0; }
+  }
+  @keyframes hero-rise {
+    from { transform: translateY(14px); }
   }
 }
 .hero-copy h1 {
@@ -458,12 +466,6 @@ main {
   box-shadow: var(--shadow-deep);
   font-size: 12.5px;
   line-height: 1.35;
-  animation: dashboard-rise 800ms cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-@keyframes dashboard-rise {
-  from {
-    transform: translateY(28px);
-  }
 }
 .dashboard-embed {
   position: relative;

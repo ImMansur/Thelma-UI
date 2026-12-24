@@ -152,7 +152,12 @@ function LandingPage() {
 
   return (
     <main id="product">
-      <header className="site-header" data-tone={navTone} ref={headerRef}>
+      <header
+        className={`site-header${previewReady ? "" : " is-waiting"}`}
+        data-tone={navTone}
+        inert={!previewReady}
+        ref={headerRef}
+      >
         <div className="site-header-inner page-shell">
           <a className="brand-lockup" href="#product" aria-label="THELMA home">
             <span className="brand-mark" aria-hidden="true" />
@@ -203,14 +208,14 @@ function LandingPage() {
       </header>
 
       <section className="hero-section" data-nav-tone="night" ref={heroRef}>
+        <div
+          className={`hero-loading${previewReady ? " is-ready" : ""}`}
+          role="status"
+          aria-hidden={previewReady}
+        >
+          <span className="sr-only">Getting your dashboard ready</span>
+        </div>
         <div className="page-shell">
-          {!previewReady && (
-            <div className="hero-loading" role="status">
-              <span className="hero-loading-spinner" aria-hidden="true" />
-              <strong>Getting your dashboard ready</strong>
-              <span>Bringing your day together.</span>
-            </div>
-          )}
           <div className={`hero-layout${previewReady ? "" : " is-waiting"}`} inert={!previewReady}>
             <div className="hero-copy">
               <p className="eyebrow eyebrow-light">The household operating system</p>

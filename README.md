@@ -29,9 +29,9 @@ dashboard at `http://localhost:5173` in development. The dashboard uses its own
 browser-local data.
 The landing-page preview keeps the menu collapsed and disables the profile and
 Settings controls; they remain available when the dashboard is opened directly.
-The hero displays a loading indicator until the dashboard preview is ready,
-then fades in. If the dashboard cannot load, the hero appears with an error
-message instead.
+The hero displays a subtle animated background until the dashboard preview is ready,
+then the background fades as the navigation and hero appear together. If the
+dashboard cannot load, the hero appears with an error message instead.
 The logo and browser icon are loaded from meetthelma.com.
 
 ## Vercel
