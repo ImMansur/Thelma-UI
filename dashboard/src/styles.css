@@ -16,9 +16,7 @@ svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
 .sidebar.is-closed .brand>div:not(.brand-mark),.sidebar.is-closed .menu-close,.sidebar.is-closed .nav-item span{display:none}
 .sidebar.is-closed .nav-item{justify-content:center;padding-left:0;padding-right:0}
 .brand{position:relative;display:flex;align-items:center;gap:12px;padding:0 10px;margin-bottom:38px}
-.brand-mark{position:relative;display:inline-block;width:40px;height:40px;flex:0 0 auto;overflow:hidden;border-radius:9px;background:linear-gradient(115deg,oklch(0.55 0.1 205) 0 48%,oklch(0.75 0.15 73) 49% 100%)}
-.brand-mark::before{position:absolute;inset:0 48% 0 0;border-radius:0 45% 45% 0;background:oklch(0.52 0.09 204 / 72%);content:""}
-.brand-mark::after{position:absolute;inset:0 0 0 auto;width:46%;border-radius:42% 0 0 42%;background:oklch(0.7 0.13 46 / 78%);content:""}
+.brand-mark{position:relative;display:inline-block;width:40px;height:40px;flex:0 0 auto;overflow:hidden;border-radius:9px;background:url("https://www.meetthelma.com/icon.svg") center / contain no-repeat}
 .brand strong{font-size:20px;letter-spacing:-.7px;display:block;line-height:1}
 .brand small{font-size:10px;display:block;white-space:nowrap;margin-top:6px}
 .navigation{display:flex;flex-direction:column;gap:3px}

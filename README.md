@@ -31,6 +31,7 @@ The landing-page preview keeps the menu collapsed and disables the profile and
 Settings controls; they remain available when the dashboard is opened directly.
 The hero waits for the dashboard preview to report that it is ready. If the
 dashboard cannot load, the hero appears with an error message instead.
+The logo and browser icon are loaded from meetthelma.com.
 
 ## Vercel
 
