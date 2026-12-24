@@ -35,6 +35,7 @@ describe("Dashboard preview", () => {
   });
 
   it("waits for the configured iframe to report readiness", async () => {
+    vi.useFakeTimers();
     vi.stubEnv("VITE_DASHBOARD_URL", "https://dashboard.example.com");
     const { DashboardPreview } = await import("@/components/landing/dashboard-preview");
     const onSettled = vi.fn();
@@ -57,8 +58,18 @@ describe("Dashboard preview", () => {
       window.dispatchEvent(new MessageEvent("message", {
         origin: "https://dashboard.example.com", source: iframe.contentWindow, data: "thelma:preview-ready",
       }));
+      window.dispatchEvent(new MessageEvent("message", {
+        origin: "https://dashboard.example.com", source: iframe.contentWindow, data: "thelma:preview-ready",
+      }));
     });
+    expect(onSettled).not.toHaveBeenCalled();
+    act(() => vi.advanceTimersByTime(499));
+    expect(onSettled).not.toHaveBeenCalled();
+    act(() => vi.advanceTimersByTime(1));
     expect(onSettled).toHaveBeenCalledWith(true);
+    act(() => vi.advanceTimersByTime(10000));
+    expect(onSettled).toHaveBeenCalledTimes(1);
+    expect(screen.queryByText(/Dashboard preview couldn’t load/)).not.toBeInTheDocument();
   });
 
   it("reveals an error rather than waiting indefinitely", async () => {
@@ -71,6 +82,24 @@ describe("Dashboard preview", () => {
     act(() => vi.advanceTimersByTime(10000));
     expect(onSettled).toHaveBeenCalledWith(true);
     expect(screen.getByText(/Dashboard preview couldn’t load/)).toBeInTheDocument();
+  });
+
+  it("cancels the delayed reveal when the preview unmounts", async () => {
+    vi.useFakeTimers();
+    vi.stubEnv("VITE_DASHBOARD_URL", "https://dashboard.example.com");
+    const { DashboardPreview } = await import("@/components/landing/dashboard-preview");
+    const onSettled = vi.fn();
+    const { unmount } = render(<DashboardPreview onSettled={onSettled} />);
+    const iframe = screen.getByTitle("Interactive THELMA dashboard") as HTMLIFrameElement;
+    act(() => {
+      window.dispatchEvent(new MessageEvent("message", {
+        origin: "https://dashboard.example.com", source: iframe.contentWindow, data: "thelma:preview-ready",
+      }));
+    });
+
+    unmount();
+    act(() => vi.advanceTimersByTime(10000));
+    expect(onSettled).not.toHaveBeenCalled();
   });
 
   it("reports an unsupported dashboard URL", async () => {

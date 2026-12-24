@@ -29,8 +29,9 @@ dashboard at `http://localhost:5173` in development. The dashboard uses its own
 browser-local data.
 The landing-page preview keeps the menu collapsed and disables the profile and
 Settings controls; they remain available when the dashboard is opened directly.
-The hero waits for the dashboard preview to report that it is ready. If the
-dashboard cannot load, the hero appears with an error message instead.
+The hero displays a loading indicator until the dashboard preview is ready,
+then fades in. If the dashboard cannot load, the hero appears with an error
+message instead.
 The logo and browser icon are loaded from meetthelma.com.
 
 ## Vercel
@@ -46,5 +47,5 @@ for production and preview deployments:
 | Dashboard | `VITE_AUTH_URL` | Auth portal URL |
 | Auth portal | `VITE_DASHBOARD_URL` | Dashboard URL |
 
-The auth portal is a mock: production login and signup are not connected to an
-authentication provider.
+The auth portal is a mock: login opens the dashboard without checking credentials,
+and signup is not connected to an authentication provider.

@@ -2,7 +2,7 @@ import { createMemoryHistory, createRouter, RouterProvider } from "@tanstack/rea
 import { fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import * as auth from "@/lib/auth";
-import { openDashboard } from "@/lib/dashboard";
+import { getDashboardUrl, openDashboard } from "@/lib/dashboard";
 import { routeTree } from "@/router";
 
 vi.mock("@/lib/auth", async (importOriginal) => ({
@@ -10,7 +10,7 @@ vi.mock("@/lib/auth", async (importOriginal) => ({
   logIn: vi.fn(),
   signUp: vi.fn(),
 }));
-vi.mock("@/lib/dashboard", () => ({ openDashboard: vi.fn() }));
+vi.mock("@/lib/dashboard", () => ({ getDashboardUrl: vi.fn(), openDashboard: vi.fn() }));
 
 async function open(path: string) {
   const router = createRouter({
@@ -27,7 +27,10 @@ const fill = (label: string, value: string) =>
 const submit = (name: string) => fireEvent.click(screen.getByRole("button", { name }));
 
 describe("Auth portal", () => {
-  beforeEach(() => vi.clearAllMocks());
+  beforeEach(() => {
+    vi.clearAllMocks();
+    vi.mocked(getDashboardUrl).mockReturnValue("https://dashboard.example.com");
+  });
   afterEach(() => vi.unstubAllEnvs());
 
   it("sends unknown paths to login and links across to sign up", async () => {
@@ -38,8 +41,12 @@ describe("Auth portal", () => {
     expect(await screen.findByRole("heading", { name: "Create your account." })).toBeVisible();
   });
 
-  it("opens the dashboard in demo mode without checking credentials", async () => {
+  it("opens the dashboard in production without checking credentials", async () => {
+    vi.stubEnv("DEV", false);
     await open("/login");
+    expect(screen.getByLabelText("Email")).toBeVisible();
+    expect(screen.getByLabelText("Password")).toBeVisible();
+    expect(screen.getByText("Demo mode: no credentials are needed or checked.")).toBeVisible();
     submit("Log in");
 
     expect(screen.getByRole("button", { name: "Opening dashboard…" })).toBeDisabled();
@@ -48,30 +55,29 @@ describe("Auth portal", () => {
     expect(auth.logIn).not.toHaveBeenCalled();
   });
 
-  it("blocks an incomplete login outside demo mode", async () => {
+  it("does not validate or send entered demo credentials", async () => {
     vi.stubEnv("DEV", false);
     await open("/login");
     fill("Email", "not-an-email");
+    fill("Password", "anything");
     submit("Log in");
 
-    expect(await screen.findByText("Enter a valid email address.")).toBeVisible();
-    expect(screen.getByText("Enter your password.")).toBeVisible();
+    await vi.waitFor(() => expect(openDashboard).toHaveBeenCalledOnce(), { timeout: 2000 });
     expect(auth.logIn).not.toHaveBeenCalled();
   });
 
-  it("shows auth errors but hides unexpected details outside demo mode", async () => {
-    vi.stubEnv("DEV", false);
-    vi.mocked(auth.logIn)
-      .mockRejectedValueOnce(new auth.AuthError("Wrong email or password."))
-      .mockRejectedValueOnce(new Error("ECONNREFUSED"));
+  it("explains when the dashboard URL is not configured", async () => {
+    vi.mocked(getDashboardUrl).mockReturnValue(undefined);
     await open("/login");
-    fill("Email", "sam@example.com");
-    fill("Password", "secret");
+    expect(screen.getByRole("alert")).toHaveTextContent("Dashboard unavailable");
+    expect(screen.getByRole("button", { name: "Log in" })).toBeDisabled();
+  });
 
-    submit("Log in");
-    expect(await screen.findByText("Wrong email or password.")).toBeVisible();
-    submit("Log in");
-    expect(await screen.findByText("Something went wrong. Please try again.")).toBeVisible();
+  it("does not default production dashboard links to localhost", async () => {
+    vi.stubEnv("DEV", false);
+    vi.stubEnv("VITE_DASHBOARD_URL", "");
+    const dashboard = await vi.importActual<typeof import("@/lib/dashboard")>("@/lib/dashboard");
+    expect(dashboard.getDashboardUrl()).toBeUndefined();
   });
 
   it("requires 8 password characters, then submits trimmed details", async () => {

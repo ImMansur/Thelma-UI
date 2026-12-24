@@ -204,7 +204,13 @@ function LandingPage() {
 
       <section className="hero-section" data-nav-tone="night" ref={heroRef}>
         <div className="page-shell">
-          {!previewReady && <p className="hero-loading" role="status">Getting your dashboard ready...</p>}
+          {!previewReady && (
+            <div className="hero-loading" role="status">
+              <span className="hero-loading-spinner" aria-hidden="true" />
+              <strong>Getting your dashboard ready</strong>
+              <span>Bringing your day together.</span>
+            </div>
+          )}
           <div className={`hero-layout${previewReady ? "" : " is-waiting"}`} inert={!previewReady}>
             <div className="hero-copy">
               <p className="eyebrow eyebrow-light">The household operating system</p>

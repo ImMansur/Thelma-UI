@@ -34,24 +34,30 @@ export function DashboardPreview({ onSettled }: { onSettled: (ready: boolean) =>
       return;
     }
 
+    let settled = false;
+    let revealTimeout: number | undefined;
     const timeout = window.setTimeout(() => {
+      settled = true;
       setUnavailable(true);
       onSettled(true);
     }, 10000);
     function handleMessage(event: MessageEvent) {
       if (
+        settled ||
         event.origin !== originRef.current ||
         event.source !== iframeRef.current?.contentWindow ||
         event.data !== "thelma:preview-ready"
       ) return;
+      settled = true;
       window.clearTimeout(timeout);
-      onSettled(true);
+      revealTimeout = window.setTimeout(() => onSettled(true), 500);
     }
 
     window.addEventListener("message", handleMessage);
     requestReady();
     return () => {
       window.clearTimeout(timeout);
+      window.clearTimeout(revealTimeout);
       window.removeEventListener("message", handleMessage);
     };
   }, [onSettled]);
